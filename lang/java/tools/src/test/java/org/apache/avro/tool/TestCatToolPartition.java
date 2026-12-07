@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.apache.avro.tool;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -36,13 +53,10 @@ public class TestCatToolPartition {
   private static final Schema STRING_ID_SCHEMA = SchemaBuilder.record("Elemento").fields().requiredString("id")
       .endRecord();
   private static final String EXPECTED_HELP = String.join(System.lineSeparator(),
-      "cat --offset <offset> --limit <limit> --samplerate <samplerate> [input-files...] output-file",
-      "",
-      "extracts records from a list of input files into a new file.",
-      "--offset      start of the extract",
+      "cat --offset <offset> --limit <limit> --samplerate <samplerate> [input-files...] output-file", "",
+      "extracts records from a list of input files into a new file.", "--offset      start of the extract",
       "--limit       maximum number of records in the output file.",
-      "--samplerate  rate at which records will be collected",
-      "A dash ('-') can be given to direct output to stdout",
+      "--samplerate  rate at which records will be collected", "A dash ('-') can be given to direct output to stdout",
       "");
   private static final List<Integer> B_AVRO_IDS = IntStream.rangeClosed(1, 400).boxed()
       .collect(Collectors.toUnmodifiableList());
@@ -117,7 +131,6 @@ public class TestCatToolPartition {
     assertCatToolReportsError(null, List.of(input.toString(), "-"),
         "Con out nullo mi aspetto una segnalazione di errore");
   }
-
 
   @Test
   void t09TestEmptyOutputDestination() throws Exception {
@@ -209,7 +222,8 @@ public class TestCatToolPartition {
     Path input = createBAvroInput("t17");
     Path output = input.resolveSibling("output.avro");
 
-    // In Avro 1.12.2 il contatore parte da 1 e include il primo record anche a tasso zero.
+    // In Avro 1.12.2 il contatore parte da 1 e include il primo record anche a
+    // tasso zero.
     runSuccessfully(List.of(input.toString(), output.toString(), "--samplerate", "0"));
     assertEquals(List.of(1), readRecordIds(output));
   }
@@ -221,7 +235,8 @@ public class TestCatToolPartition {
 
     runSuccessfully(List.of(input.toString(), output.toString(), "--samplerate", "0.99"));
     List<Integer> sampledIds = readRecordIds(output);
-    // AVRO-1307 non specifica il conteggio esatto o quali ID vengono esclusi a questo tasso.
+    // AVRO-1307 non specifica il conteggio esatto o quali ID vengono esclusi a
+    // questo tasso.
     assertTrue(!sampledIds.isEmpty() && sampledIds.size() < B_AVRO_IDS.size(),
         () -> "Atteso un campione parziale, record prodotti: " + sampledIds.size());
     List<Integer> selectedIdsInInputOrder = B_AVRO_IDS.stream().filter(sampledIds::contains)
@@ -290,7 +305,8 @@ public class TestCatToolPartition {
 
     runSuccessfully(tool, List.of(previousInput.toString(), "-"));
 
-    // Comportamento osservato in Avro 1.12.2 dopo una chiamata con lo stesso schema.
+    // Comportamento osservato in Avro 1.12.2 dopo una chiamata con lo stesso
+    // schema.
     assertEquals(B_AVRO_IDS, runToStream(tool, List.of(input.toString(), "-")));
   }
 
@@ -303,7 +319,8 @@ public class TestCatToolPartition {
 
     runSuccessfully(tool, List.of(previousInput.toString(), "-"));
 
-    // Comportamento osservato in Avro 1.12.2 dopo una chiamata con uno schema diverso.
+    // Comportamento osservato in Avro 1.12.2 dopo una chiamata con uno schema
+    // diverso.
     var buffer = new ByteArrayOutputStream();
     try (var out = new PrintStream(buffer, true, StandardCharsets.UTF_8)) {
       assertThrows(IOException.class, () -> tool.run(System.in, out, System.err, List.of(input.toString(), "-")));
