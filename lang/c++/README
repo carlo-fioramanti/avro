@@ -39,13 +39,9 @@ mkdir build
 cd build
 cmake -G "Unix Makefiles" ..
 
-If it doesn't work, either you are missing boost package or you need to help
-configure locate it.
-
-If the Makefile is configured correctly, then you can make and run tests:
+Build using the generated Makefile.
 
     make
-    ctest
 
 To install
 
@@ -53,14 +49,13 @@ To install
 
 and then untar the generated .tar.gz file.
 
-To build and test on MacOS (using Xcode)
+To build on MacOS (using Xcode)
 
 mkdir build.mac
 cd build.mac
 cmake -G Xcode
 
 xcodebuild -configuration Release
-ctest -C Release
 
 If debug version is required, replace 'Release' above with 'Debug'.
 

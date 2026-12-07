@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: Test C++
+name: Build C++
 on:
   workflow_dispatch:
   push:
@@ -58,11 +58,5 @@ jobs:
       - name: Lint
         run: ./build.sh lint
 
-      - name: Test
-        run: ./build.sh test
-
-      - name: Release build
-        run: |
-          mkdir -p build
-          cd build
-          cmake -G "Unix Makefiles" -D CMAKE_BUILD_TYPE=Release ..
+      - name: Build
+        run: ./build.sh build

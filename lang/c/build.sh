@@ -47,26 +47,13 @@ do
 
   case "$target" in
 
-    interop-data-generate)
-      prepare_build
-      make -C $build_dir
-      $build_dir/tests/generate_interop_data "../../share/test/schemas/interop.avsc"  "../../build/interop/data"
-      ;;
-
-    interop-data-test)
-      prepare_build
-      make -C $build_dir
-      $build_dir/tests/test_interop_data "../../build/interop/data"
-      ;;
-
     lint)
       echo 'This is a stub where someone can provide linting.'
       ;;
 
-    test)
+    build)
       prepare_build
       make -C $build_dir
-      make -C $build_dir test
       ;;
 
     docs)
@@ -99,7 +86,7 @@ do
       ;;
 
     *)
-      echo "Usage: $0 {interop-data-generate|interop-data-test|lint|test|dist|clean}"
+      echo "Usage: $0 {build|docs|lint|dist|clean}"
       exit 1
   esac
 

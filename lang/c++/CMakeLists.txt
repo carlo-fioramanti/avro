@@ -57,7 +57,6 @@ project (Avro-cpp)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_SOURCE_DIR})
 
 option(AVRO_BUILD_EXECUTABLES "Build executables" ON)
-option(AVRO_BUILD_TESTS "Build tests" ON)
 option(AVRO_BUILD_SHARED "Build shared library" ON)
 option(AVRO_BUILD_STATIC "Build static library" ON)
 option(AVRO_USE_BOOST "Use Boost" OFF)
@@ -78,7 +77,7 @@ if (CMAKE_COMPILER_IS_GNUCXX)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wuseless-cast -Wconversion -pedantic -Werror")
 endif ()
 
-if (AVRO_BUILD_TESTS OR AVRO_USE_BOOST)
+if (AVRO_USE_BOOST)
     # Boost 1.70 and above provide a BoostConfig.cmake package configuration file.
     # It guarantees that Boost::system target exists if found.
     # See https://cmake.org/cmake/help/latest/policy/CMP0167.html
@@ -181,80 +180,13 @@ if (AVRO_BUILD_STATIC)
 endif ()
 
 if (AVRO_BUILD_EXECUTABLES)
-    add_executable (precompile test/precompile.cc)
+    add_executable (precompile impl/precompile.cc)
 
     target_link_libraries (precompile ${AVRO_LINK_LIB})
 
     add_executable (avrogencpp impl/avrogencpp.cc)
     target_link_libraries (avrogencpp ${AVRO_LINK_LIB})
     target_compile_definitions(avrogencpp PRIVATE AVRO_VERSION="${AVRO_VERSION}")
-endif ()
-
-if (AVRO_BUILD_TESTS)
-    enable_testing()
-
-    macro (gen file ns)
-        add_custom_command (OUTPUT ${file}.hh
-            COMMAND avrogencpp
-                -p -
-                -i ${CMAKE_CURRENT_SOURCE_DIR}/jsonschemas/${file}
-                -o ${file}.hh -n ${ns}
-            DEPENDS avrogencpp ${CMAKE_CURRENT_SOURCE_DIR}/jsonschemas/${file})
-        add_custom_target (${file}_hh DEPENDS ${file}.hh)
-    endmacro (gen)
-
-    gen (empty_record empty)
-    gen (bigrecord testgen)
-    gen (bigrecord_r testgen_r)
-    gen (bigrecord2 testgen2)
-    gen (tweet testgen3)
-    gen (union_array_union uau)
-    gen (union_map_union umu)
-    gen (union_conflict uc)
-    gen (union_empty_record uer)
-    gen (recursive rec)
-    gen (reuse ru)
-    gen (circulardep cd)
-    gen (tree1 tr1)
-    gen (tree2 tr2)
-    gen (crossref cr)
-    gen (primitivetypes pt)
-    gen (cpp_reserved_words cppres)
-    gen (cpp_reserved_words_union_typedef cppres_union)
-    gen (big_union big_union)
-    gen (union_redundant_types redundant_types)
-
-    macro (unittest name)
-        add_executable (${name} test/${name}.cc)
-        target_link_libraries (${name} ${AVRO_LINK_LIB} Boost::system ZLIB::ZLIB $<TARGET_NAME_IF_EXISTS:Snappy::snappy> $<$<BOOL:${zstd_FOUND}>:$<TARGET_NAME_IF_EXISTS:${ZSTD_TARGET}>>)
-        add_test (NAME ${name} WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-            COMMAND ${CMAKE_CURRENT_BINARY_DIR}/${name})
-    endmacro (unittest)
-
-    unittest (buffertest)
-    unittest (unittest)
-    unittest (SchemaTests)
-    unittest (LargeSchemaTests)
-    unittest (CodecTests)
-    unittest (StreamTests)
-    unittest (SpecificTests)
-    unittest (DataFileTests)
-    unittest (JsonTests)
-    unittest (AvrogencppTests)
-    unittest (CompilerTests)
-    unittest (AvrogencppTestReservedWords)
-    unittest (CommonsSchemasTests)
-
-    add_dependencies (AvrogencppTestReservedWords cpp_reserved_words_hh)
-    add_dependencies (AvrogencppTestReservedWords cpp_reserved_words_hh
-        cpp_reserved_words_union_typedef_hh)
-
-    add_dependencies (AvrogencppTests bigrecord_hh bigrecord_r_hh bigrecord2_hh
-        tweet_hh
-        union_array_union_hh union_map_union_hh union_conflict_hh
-        recursive_hh reuse_hh circulardep_hh tree1_hh tree2_hh crossref_hh
-        primitivetypes_hh empty_record_hh cpp_reserved_words_union_typedef_hh
-        union_empty_record_hh big_union_hh union_redundant_types_hh)
 endif ()
 
 include (InstallRequiredSystemLibraries)

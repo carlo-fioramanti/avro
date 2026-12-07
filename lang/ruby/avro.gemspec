@@ -34,9 +34,8 @@ Gem::Specification.new do |s|
   s.metadata["rubygems_mfa_required"] = "true"
 
   files = File.read("Manifest").split("\n")
-  s.files = files.reject { |f| f.start_with?("test/") }
+  s.files = files
   s.rdoc_options = ["--line-numbers", "--title", "Avro"]
-  s.test_files = files.select { |f| f.start_with?("test/") }
   s.require_paths = ["lib"]
 
   s.add_dependency("multi_json", "~> 1.0")

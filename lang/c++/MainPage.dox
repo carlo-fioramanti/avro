@@ -86,21 +86,18 @@ Please see the main documentation if you want to build anything more than Avro C
 <ol>
     <li>Expand the tarball into a directory.
     <li>Change to <tt>lang/c++</tt> subdirectory.
-    <li>Type <tt>./build.sh test</tt>. This builds Avro C++ and runs tests on it.
+    <li>Type <tt>./build.sh build</tt> to compile Avro C++.
     <li>Type <tt>./build.sh install</tt>. This installs Avro C++ under /usr/local on your system.
 </ol>
 
 <h4>On native Windows</h4>
 <ol>
-    <li>Ensure that CMake's bin directory and Boost's lib directory are in the path.
+    <li>Ensure that CMake's bin directory is in the path.
     <li>Expand the tarball into a directory.
     <li>Change to <tt>lang/c++</tt> subdirectory.
     <li>Create a subdirectory, say, build.win, and change to that directory.
     <li>Type <tt>cmake -G "Visual Studio 10"</tt>. It creates, among other things, Avro-cpp.sln file.
     <li>Open the solution file using Visual Studio and build the projects from within the Visual Studio.
-    <li>To run all unit tests, build the special project named "RUN_TESTS".
-    <li>After building all the projects, you can also execute the unit tests from command line. <tt>ctest -C release</tt> or <tt>ctest -C debug</tt>.
-
 </ol>
 
 <h2 id="GettingStarted">Getting started with Avro C++ <a href="#GettingStarted">§</a></h2>

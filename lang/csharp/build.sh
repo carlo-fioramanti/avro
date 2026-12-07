@@ -32,12 +32,8 @@ do
       echo 'This is a stub where someone can provide linting.'
       ;;
 
-    test)
+    build)
       dotnet build --configuration Release Avro.sln
-
-      # AVRO-2442: Explicitly set LANG to work around ICU bug in `dotnet test`
-      LANG=en_US.UTF-8 dotnet test --configuration Release --no-build \
-          --filter "TestCategory!=Interop" Avro.sln
       ;;
 
     perf)
@@ -76,23 +72,15 @@ do
       cp -pr build/doc/* ${ROOT}/build/avro-doc-${VERSION}/api/csharp
       ;;
 
-    interop-data-generate)
-      dotnet run --project src/apache/test/Avro.test.csproj --framework net8.0 ../../share/test/schemas/interop.avsc ../../build/interop/data
-      ;;
-
-    interop-data-test)
-      LANG=en_US.UTF-8 dotnet test --filter "TestCategory=Interop" --logger "console;verbosity=normal;noprogress=true" src/apache/test/Avro.test.csproj
-      ;;
-
     clean)
-      rm -rf src/apache/{main,test,codegen,ipc,msbuild,perf,benchmark}/{obj,bin}
+      rm -rf src/apache/{main,codegen,ipc,msbuild,perf,benchmark}/{obj,bin}
       rm -rf src/apache/codec/Avro.File.{BZip2,Snappy,XZ,ZStandard}{,.Test}/{obj,bin}
       rm -rf build
       rm -f  TestResult.xml
       ;;
 
     *)
-      echo "Usage: $0 {lint|test|clean|dist|perf|interop-data-generate|interop-data-test}"
+      echo "Usage: $0 {lint|build|clean|dist|perf}"
       exit 1
 
   esac

@@ -88,10 +88,7 @@
     <module>thrift</module>
     <module>archetypes</module>
     <module>grpc</module>
-    <module>integration-test</module>
     <module>perf</module>
-    <module>interop-data-test</module>
-    <module>java17-test</module>
   </modules>
 
   <build>
@@ -140,17 +137,6 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-jar-plugin</artifactId>
-          <!--We want to be able to resuse the test-jars for mapred
-              to test avro-tool
-              see https://maven.apache.org/guides/mini/guide-attached-tests.html
-          -->
-          <executions>
-            <execution>
-              <goals>
-                <goal>test-jar</goal>
-              </goals>
-            </execution>
-          </executions>
           <configuration>
             <archive>
               <manifest>

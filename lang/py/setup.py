@@ -65,7 +65,6 @@ def _generate_package_data():
 
     # Copy necessary avsc files:
     avsc_files = (
-        ((share_dir, "test", "schemas", "interop.avsc"), ("",)),
         ((ipc_dir, "HandshakeRequest.avsc"), ("",)),
         ((ipc_dir, "HandshakeResponse.avsc"), ("",)),
         ((tether_dir, "InputProtocol.avpr"), ("tether",)),
@@ -76,32 +75,6 @@ def _generate_package_data():
         src = os.path.join(*src)
         dst = os.path.join(_AVRO_DIR, *dst)
         distutils.file_util.copy_file(src, dst)
-
-
-class GenerateInteropDataCommand(setuptools.Command):
-    """A command to generate Avro files for data interop test."""
-
-    user_options = [
-        ("schema-file=", None, "path to input Avro schema file"),
-        ("output-path=", None, "path to output Avro data files"),
-    ]
-
-    def initialize_options(self):
-        self.schema_file = os.path.join(_AVRO_DIR, "interop.avsc")
-        self.output_path = os.path.join(_AVRO_DIR, "test", "interop", "data")
-
-    def finalize_options(self):
-        pass
-
-    def run(self):
-        # Late import -- this can only be run when avro is on the pythonpath,
-        # more or less after install.
-        import avro.test.gen_interop_data
-
-        if not os.path.exists(self.output_path):
-            os.makedirs(self.output_path)
-        with open(self.schema_file) as schema_file, open(os.path.join(self.output_path, "py.avro"), "wb") as output:
-            avro.test.gen_interop_data.generate(schema_file, output)
 
 
 def _get_version():
@@ -122,11 +95,7 @@ def main():
     if not _is_distribution():
         _generate_package_data()
 
-    setuptools.setup(
-        cmdclass={
-            "generate_interop_data": GenerateInteropDataCommand,
-        }
-    )
+    setuptools.setup()
 
 
 if __name__ == "__main__":

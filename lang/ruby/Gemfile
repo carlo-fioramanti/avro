@@ -27,10 +27,7 @@ gemspec
 gem 'rake'
 gem 'snappy'
 gem 'zstd-ruby'
-gem 'test-unit'
 gem 'parallel'
-# webrick is no longer included with Ruby 3.0+
-gem 'webrick'
 
 gem 'memory_profiler'
 

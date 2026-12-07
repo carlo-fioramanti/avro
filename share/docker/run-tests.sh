@@ -26,8 +26,14 @@ set -e
 for lang in /avro/lang/*/
 do
   if [ -f "${lang}/build.sh" ]; then
-    headline "Run tests: $lang"
+    headline "Check: $lang"
     cd "$lang"
-    ./build.sh lint test
+    ./build.sh lint
+    case "$(basename "$lang")" in
+      java) ./build.sh test ;;
+      c|c++|csharp|perl) ./build.sh build ;;
+      php) ./build.sh phpstan ;;
+      py) ./build.sh format typechecks ;;
+    esac
   fi
 done

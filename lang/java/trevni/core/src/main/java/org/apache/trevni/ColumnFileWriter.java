@@ -43,10 +43,19 @@ public class ColumnFileWriter {
 
   /** Construct given metadata for each column in the file. */
   public ColumnFileWriter(ColumnFileMetaData fileMeta, ColumnMetaData... columnMeta) throws IOException {
-    checkColumns(columnMeta);
+    checkColumns(columnMeta); // controlla che i nomi delle colonne siano distinti e che i genitori precedano
+                              // i figli
     this.metaData = fileMeta;
     this.columnCount = columnMeta.length;
     this.columns = new ColumnOutputBuffer[columnCount];
+    // il ciclo for serve a inizializzare l'array columns con oggetti
+    // ColumnOutputBuffer o ArrayColumnOutputBuffer a seconda del tipo di colonna
+    // (normale o array).
+    // Inoltre, viene calcolata una stima della dimensione totale del file che sarà
+    // scritto, sommando un valore costante (OutputBuffer.BLOCK_SIZE) per ogni
+    // colonna.
+    // Questo valore rappresenta una sovrastima della dimensione effettiva dei dati
+    // che saranno scritti nel file.
     for (int i = 0; i < columnCount; i++) {
       ColumnMetaData c = columnMeta[i];
       c.setDefaults(metaData);

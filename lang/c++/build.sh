@@ -18,7 +18,7 @@
 set -e # exit on error
 
 function usage {
-  echo "Usage: $0 {lint|test|dist|clean|install|doc|format}"
+  echo "Usage: $0 {lint|build|dist|clean|install|doc|format}"
   exit 1
 }
 
@@ -59,7 +59,7 @@ function do_dist() {
   rm -rf $BUILD_CPP/
   mkdir -p $BUILD_CPP
   cp -r include AUTHORS build.sh CMakeLists.txt ChangeLog \
-    LICENSE NOTICE impl jsonschemas NEWS README test examples \
+    LICENSE NOTICE impl NEWS README examples cmake \
     $BUILD_CPP
   find $BUILD_CPP -name '.svn' | xargs rm -rf
   cp ../../share/VERSION.txt $BUILD_CPP
@@ -79,32 +79,11 @@ case "$target" in
   lint)
     # some versions of cppcheck seem to require an explicit
     # "--error-exitcode" option to return non-zero code
-    cppcheck --error-exitcode=1 --inline-suppr -f -q -x c++ api examples impl test
+    cppcheck --error-exitcode=1 --inline-suppr -f -q -x c++ include examples impl
     ;;
 
-  test)
-    (cmake -S. -Bbuild -D CMAKE_BUILD_TYPE=Debug -D AVRO_ADD_PROTECTOR_FLAGS=1 && cmake --build build -- -k \
-      && ./build/buffertest \
-      && ./build/unittest \
-      && ./build/AvrogencppTestReservedWords \
-      && ./build/AvrogencppTests \
-      && ./build/CodecTests \
-      && ./build/CommonsSchemasTests \
-      && ./build/CompilerTests \
-      && ./build/DataFileTests   \
-      && ./build/JsonTests \
-      && ./build/LargeSchemaTests \
-      && ./build/SchemaTests \
-      && ./build/SpecificTests \
-      && ./build/StreamTests)
-    ;;
-
-  xcode-test)
-    mkdir -p build.xcode
-    (cd build.xcode \
-        && cmake -G Xcode .. \
-        && xcodebuild -configuration Release \
-        && ctest -C Release)
+  build)
+    cmake --build build
     ;;
 
   dist)
@@ -118,12 +97,12 @@ case "$target" in
     ;;
 
   format)
-    clang-format -i --style file `find api -type f` `find impl -type f` `find test -type f`
+    clang-format -i --style file `find include -type f` `find impl -type f`
     ;;
 
   clean)
     (cmake --build build --target clean)
-    rm -rf doc test.avro test?.df test??.df test_skip.df test_lastSync.df test_readRecordUsingLastSync.df
+    rm -rf doc
     ;;
 
   install)

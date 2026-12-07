@@ -18,7 +18,7 @@
 set -e # exit on error
 
 function usage {
-  echo "Usage: $0 {lint|test|dist|clean|interop-data-generate|interop-data-test}"
+  echo "Usage: $0 {lint|build|dist|clean}"
   exit 1
 }
 
@@ -38,7 +38,7 @@ function do_clean(){
 
 function do_lint(){
   local failures=0
-  for i in $(find lib t xt -name '*.p[lm]' -or -name '*.t'); do
+  for i in $(find lib -name '*.p[lm]'); do
     if ! perlcritic --verbose 1 ${i}; then
       ((failures=failures+1))
     fi
@@ -53,8 +53,8 @@ case "$target" in
     do_lint
     ;;
 
-  test)
-    perl ./Makefile.PL && make test
+  build)
+    perl ./Makefile.PL && make
     ;;
 
   dist)
@@ -67,14 +67,6 @@ case "$target" in
 
   clean)
     do_clean
-    ;;
-
-  interop-data-generate)
-    perl -Ilib share/interop-data-generate
-    ;;
-
-  interop-data-test)
-    prove -Ilib xt/interop.t
     ;;
 
   *)

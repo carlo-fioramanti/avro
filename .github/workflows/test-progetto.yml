@@ -36,4 +36,4 @@ jobs:
             21
           cache: maven
       - name: Run Avro and Trevni tests
-        run: mvn -B -pl lang/java/avro,lang/java/trevni/core -am -Dmaven.build.cache.enabled=false test
+        run: mvn -B -pl lang/java/tools -am -Dmaven.build.cache.enabled=false test

@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: 'Docker tests'
+name: 'Docker checks'
 on:
   workflow_dispatch:
   push:
@@ -33,6 +33,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Run Docker tests
+      - name: Run Docker checks
         shell: bash
         run: ./build.sh docker-test

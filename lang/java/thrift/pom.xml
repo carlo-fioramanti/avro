@@ -44,43 +44,6 @@
     <osgi.export>org.apache.avro.thrift*;version="${project.version}"</osgi.export>
   </properties>
 
-  <profiles>
-    <profile>
-      <id>thrift-generate</id>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-antrun-plugin</artifactId>
-            <executions>
-              <execution>
-                <phase>generate-test-sources</phase>
-                <configuration>
-                  <tasks>
-                    <mkdir dir="target/thrift-tmp"/>
-                    <exec executable="thrift">
-                      <arg value="--gen"/>
-                      <arg value="java:beans"/>
-                      <arg value="-o"/>
-                      <arg value="target/thrift-tmp"/>
-                      <arg value="src/test/thrift/test.thrift"/>
-                    </exec>
-                    <copy todir="src/test/java" overwrite="true">
-                      <fileset dir="target/thrift-tmp/gen-javabean"/>
-                    </copy>
-                  </tasks>
-                </configuration>
-                <goals>
-                  <goal>run</goal>
-                </goals>
-              </execution>
-            </executions>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-  </profiles>
-
   <build>
     <plugins>
       <plugin>

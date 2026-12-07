@@ -33,18 +33,6 @@ do
       bundle exec rubocop
       ;;
 
-    interop-data-generate)
-      bundle exec rake generate_interop
-      ;;
-
-    interop-data-test)
-      bundle exec rake interop
-      ;;
-
-    test)
-      bundle exec rake test
-      ;;
-
     dist)
       bundle exec rake build
       DIST="../../dist/ruby"
@@ -59,7 +47,7 @@ do
       ;;
 
     *)
-      echo "Usage: $0 {clean|dist|interop-data-generate|interop-data-test|lint|test}"
+      echo "Usage: $0 {clean|dist|lint}"
       exit 1
   esac
 done

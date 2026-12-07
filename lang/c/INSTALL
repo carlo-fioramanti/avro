@@ -41,7 +41,6 @@ should be able to build the source code by running the following:
         -DCMAKE_INSTALL_PREFIX=$PREFIX \
         -DCMAKE_BUILD_TYPE=RelWithDebInfo
     $ make
-    $ make test
     $ make install
 
 You might have to run the last command using sudo, if you need

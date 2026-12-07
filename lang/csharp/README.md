@@ -1,4 +1,4 @@
-# Avro C# [![Test C#](https://github.com/apache/avro/actions/workflows/test-lang-csharp.yml/badge.svg)](https://github.com/apache/avro/actions/workflows/test-lang-csharp.yml) [![NuGet Package](https://img.shields.io/nuget/v/Apache.Avro.svg)](https://www.nuget.org/packages/Apache.Avro)
+# Avro C# [![Check C#](https://github.com/apache/avro/actions/workflows/test-lang-csharp.yml/badge.svg)](https://github.com/apache/avro/actions/workflows/test-lang-csharp.yml) [![NuGet Package](https://img.shields.io/nuget/v/Apache.Avro.svg)](https://www.nuget.org/packages/Apache.Avro)
 
  [![Avro](https://avro.apache.org/images/avro-logo.png)](http://avro.apache.org/)
 
@@ -10,10 +10,10 @@
 Install-Package Apache.Avro
 ```
 
-## Build & Test
+## Build
 
 1. Install [.NET SDK 8.0+](https://dotnet.microsoft.com/download/dotnet-core)
-2. `dotnet test`
+2. `dotnet build`
 
 ## Project Target Frameworks
 
@@ -26,10 +26,8 @@ Install-Package Apache.Avro
 | Avro.File.Zstandard | Apache.Avro.File.Zstandard | Library    | ✔️                 | ✔️               |           |           |           |
 | Avro.codegen        | Apache.Avro.Tools          |  Exe        |                    |                   |✔️        |✔️        |✔️        |
 | Avro.ipc            |                            | Library    | ✔️                 | ✔️               |           |           |           |
-| Avro.ipc.test       |                            | Unit Tests |                    |                   |✔️        |✔️        |✔️        |
 | Avro.msbuild        |                            | Library    | ✔️                 | ✔️               |           |           |           |
 | Avro.perf           |                            | Exe        |                    |                   |✔️        |✔️        |✔️        |
-| Avro.test           |                            | Unit Tests |                    |                   |✔️        |✔️        |✔️        |
 | Avro.benchmark      |                            | Exe        |                    |                   |✔️        |✔️        |✔️        |
 
 ## Dependency package version strategy

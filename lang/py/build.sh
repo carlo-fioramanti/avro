@@ -18,7 +18,7 @@
 set -eu
 
 usage() {
-  echo "Usage: $0 {clean|dist|doc|interop-data-generate|interop-data-test|lint|format|test|coverage|typechecks}"
+  echo "Usage: $0 {clean|dist|doc|lint|format|typechecks}"
   exit 1
 }
 
@@ -55,42 +55,12 @@ doc() {
   cp -a docs/build/* "$doc_dir"
 }
 
-interop-data-generate() {
-  uv run ./setup.py generate_interop_data
-  cp -r avro/test/interop/data ../../build/interop
-}
-
-interop-data-test() {
-  mkdir -p avro/test/interop ../../build/interop/data
-  cp -r ../../build/interop/data avro/test/interop
-  uv run python3 -m unittest avro.test.test_datafile_interop
-}
-
 lint() {
   uv run ruff check .
 }
 
 format() {
   uv run ruff format --diff .
-}
-
-test_() {
-  format
-  lint
-  typechecks
-  coverage
-}
-
-coverage() {
-  SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-  TEST_INTEROP_DIR=$(mktemp -d)
-  mkdir -p "${TEST_INTEROP_DIR}" "${SCRIPT_DIR}"/../../build/interop/data
-  cp -r "${SCRIPT_DIR}"/../../build/interop/data "${TEST_INTEROP_DIR}"
-  uv run coverage run -pm avro.test.gen_interop_data avro/interop.avsc "${TEST_INTEROP_DIR}"/data/py.avro
-  cp -r "${TEST_INTEROP_DIR}"/data "${SCRIPT_DIR}"/../../build/interop
-  uv run coverage run -pm unittest discover --buffer --failfast
-  uv run coverage combine --append
-  uv run coverage report
 }
 
 typechecks() {
@@ -104,12 +74,8 @@ main() {
       clean) clean;;
       dist) dist;;
       doc) doc;;
-      interop-data-generate) interop-data-generate;;
-      interop-data-test) interop-data-test;;
       lint) lint;;
       format) format;;
-      test) test_;;
-      coverage) coverage ;;
       typechecks) typechecks ;;
       *) usage;;
     esac

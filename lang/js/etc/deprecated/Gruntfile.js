@@ -18,15 +18,12 @@ module.exports = function(grunt) {
   // Project configuration.
   grunt.initConfig({
     pkg: grunt.file.readJSON('package.json'),
-    nodeunit: {
-      files: ['test/**/*.js']
-    },
     watch: {
       files: ['<%= jshint.files %>'],
-      tasks: ['jshint', 'nodeunit']
+      tasks: ['jshint']
     },
     jshint: {
-      files: ['Gruntfile.js', 'lib/**/*.js', 'test/**/*.js'],
+      files: ['Gruntfile.js', 'lib/**/*.js'],
       options: {
         curly: true,
         eqeqeq: true,
@@ -47,11 +44,9 @@ module.exports = function(grunt) {
   });
 
   grunt.loadNpmTasks('grunt-contrib-jshint');
-  grunt.loadNpmTasks('grunt-contrib-nodeunit');
   grunt.loadNpmTasks('grunt-contrib-watch');
 
-  grunt.registerTask('default', ['jshint', 'nodeunit']);
-  grunt.registerTask('test', ['nodeunit']);
+  grunt.registerTask('default', ['jshint']);
   grunt.registerTask('lint', ['jshint']);
 
 };

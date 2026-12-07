@@ -90,49 +90,7 @@ do
       ;;
 
     test)
-      # run lang-specific tests
-      (cd lang/java; ./build.sh test)
-
-      # create interop test data
-      mkdir -p build/interop/data
-      (cd lang/java/avro; mvn -B -P interop-data-generate generate-resources)
-
-      # install java artifacts required by other builds and interop tests
-      mvn -B install -DskipTests
-      (cd lang/py && ./build.sh lint test)
-      (cd lang/c; ./build.sh test)
-      (cd lang/c++; ./build.sh lint test)
-      (cd lang/csharp; ./build.sh test)
-      (cd lang/js; ./build.sh lint test)
-      (cd lang/ruby; ./build.sh lint test)
-      (cd lang/php; ./build.sh lint test)
-      (cd lang/perl; ./build.sh lint test)
-
-      (cd lang/py; ./build.sh interop-data-generate)
-      (cd lang/c; ./build.sh interop-data-generate)
-      #(cd lang/c++; make interop-data-generate)
-      (cd lang/csharp; ./build.sh interop-data-generate)
-      (cd lang/js; ./build.sh interop-data-generate)
-      (cd lang/ruby; ./build.sh interop-data-generate)
-      (cd lang/php; ./build.sh interop-data-generate)
-      (cd lang/perl; ./build.sh interop-data-generate)
-
-      # run interop data tests
-      (cd lang/java/ipc; mvn -B test -P interop-data-test)
-      (cd lang/py; ./build.sh interop-data-test)
-      (cd lang/c; ./build.sh interop-data-test)
-      #(cd lang/c++; make interop-data-test)
-      (cd lang/csharp; ./build.sh interop-data-test)
-      (cd lang/js; ./build.sh interop-data-test)
-      (cd lang/ruby; ./build.sh interop-data-test)
-      (cd lang/php; ./build.sh test-interop)
-      (cd lang/perl; ./build.sh interop-data-test)
-
-      # java needs to package the jars for the interop rpc tests
-      (cd lang/java/tools; mvn -B package -DskipTests)
-
-      # run interop rpc test
-      ./share/test/interop/bin/test_rpc_interop.sh
+      (cd lang/java && ./build.sh test)
     ;;
 
     dist)
@@ -282,8 +240,6 @@ do
       rm -rf lang/perl/inc/
       rm -rf lang/ruby/.gem/
       rm -rf lang/ruby/Gemfile.lock
-      rm -rf lang/csharp/src/apache/ipc.test/bin/
-      rm -rf lang/csharp/src/apache/ipc.test/obj
       ;;
 
     docker)

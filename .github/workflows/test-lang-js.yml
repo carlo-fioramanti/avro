@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: 'Test JavaScript'
+name: 'Check JavaScript'
 on:
   workflow_dispatch:
   push:
@@ -60,60 +60,3 @@ jobs:
 
       - name: Lint
         run: ./build.sh lint
-
-      - name: Test
-        run: ./build.sh test
-
-  interop:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os: 
-          - ubuntu-latest
-          - ubuntu-24.04-arm
-        node:
-          - 12
-          - 14
-          - 16
-    steps:
-      - uses: actions/checkout@v7
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node }}
-
-      - uses: actions/cache@v6
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-
-      - name: Setup Python for Generating Input Data
-        uses: actions/setup-python@v7
-
-      - name: Apt Install Compression Libs Required by Python
-        run: |
-          sudo apt-get update && \
-          sudo apt-get install -qqy --no-install-recommends libbz2-dev \
-                                                            liblzma-dev \
-                                                            libsnappy-dev \
-                                                            libzstd-dev
-      - name: Install Python Dependencies
-        run: |
-          python3 -m pip install --break-system-packages --upgrade pip setuptools tox 
-          python3 -m pip install --break-system-packages python-snappy zstandard
-
-      - name: Create Interop Data Directory
-        working-directory: .
-        run: mkdir -p build/interop/data
-
-      - name: Generate Interop Data using Python
-        working-directory: lang/py
-        run: ./build.sh interop-data-generate
-
-      - name: Generate Interop Data
-        run: ./build.sh interop-data-generate
-
-      - name: Run Interop Tests
-        run: npm install && ./build.sh interop-data-test

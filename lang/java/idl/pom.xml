@@ -56,9 +56,6 @@
       <testResource>
         <directory>src/test/resources</directory>
       </testResource>
-      <testResource>
-        <directory>src/test/idl</directory>
-      </testResource>
     </testResources>
     <plugins>
       <plugin>
@@ -71,21 +68,6 @@
             </manifestEntries>
           </archive>
         </configuration>
-        <executions>
-          <execution>
-            <id>prepare-test-jar</id>
-            <phase>generate-test-resources</phase>
-            <goals>
-              <goal>test-jar</goal>
-            </goals>
-            <configuration>
-              <classifier>test-resource</classifier>
-              <testClassesDirectory>src/test/idl/putOnClassPath</testClassesDirectory>
-              <finalName>putOnClassPath</finalName>
-              <outputDirectory>${project.build.testOutputDirectory}</outputDirectory>
-            </configuration>
-          </execution>
-        </executions>
       </plugin>
       <plugin>
         <groupId>org.antlr</groupId>

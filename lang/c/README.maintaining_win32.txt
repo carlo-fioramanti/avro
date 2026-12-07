@@ -12,9 +12,7 @@ Status of the Windows Build:
 
 The Windows build of Avro-C compiles under Microsoft Visual C++
 2008. You can use C-Make to create the solution file (AvroC.sln) for
-the build.  The solution file contains projects for the build as well
-as projects for the tests. All the tests are run and pass when the
-project RUN_TESTS is built from within MS Visual C++ 2008.
+the build.
 
 Limitations of Windows Build:
 ******************************

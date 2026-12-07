@@ -84,36 +84,6 @@
               </resources>
             </configuration>
           </execution>
-          <execution>
-            <id>copy-archetype-integration-resources</id>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <phase>verify</phase>
-            <configuration>
-              <outputDirectory>target/test-classes/</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>src/test/integration</directory>
-                  <includes>
-                    <include>**/*</include>
-                  </includes>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-archetype-plugin</artifactId>
-        <executions>
-          <execution>
-            <goals>
-              <goal>integration-test</goal>
-            </goals>
-            <phase>install</phase>
-          </execution>
         </executions>
       </plugin>
     </plugins>

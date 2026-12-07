@@ -41,11 +41,3 @@ LICENSE
 NOTICE
 README
 VERSION.txt
-t/00_compile.t
-t/01_names.t
-t/01_schema.t
-t/02_bin_encode.t
-t/03_bin_decode.t
-t/04_datafile.t
-t/05_protocol.t
-xt/pod.t
