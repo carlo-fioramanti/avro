@@ -15,7 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.apache.avro.tool;
+package org.apache.avro.tool.randoop;
 
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
