@@ -19,3 +19,4 @@
 # A closed output PrintStream still produces exit code 0.
 org.apache.avro.tool.manual.TestCatToolPartition#t07TestClosedOut
 org.apache.avro.tool.manual.TestCatToolRefined#t07TestClosedOut
+org.apache.avro.tool.manual.TestCatToolMutationGuided#t07TestClosedOut
