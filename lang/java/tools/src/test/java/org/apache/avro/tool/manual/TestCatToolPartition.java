@@ -46,6 +46,7 @@ import org.apache.avro.generic.GenericDatumReader;
 import org.apache.avro.generic.GenericDatumWriter;
 import org.apache.avro.generic.GenericRecord;
 import org.apache.avro.tool.CatTool;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 public class TestCatToolPartition {
@@ -115,6 +116,7 @@ public class TestCatToolPartition {
   }
 
   @Test
+  @Tag("fails-on-original")
   void t07TestClosedOut() throws Exception {
     Path input = createBAvroInput("t07");
     var buffer = new ByteArrayOutputStream();

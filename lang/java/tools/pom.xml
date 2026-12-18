@@ -35,6 +35,7 @@
 
   <properties>
     <main.basedir>${project.parent.parent.basedir}</main.basedir>
+    <argLine></argLine>
   </properties>
 
   <build>
@@ -159,6 +160,19 @@
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.7.0</version>
+        <executions>
+          <execution>
+            <id>resolve-mockito-agent</id>
+            <goals>
+              <goal>properties</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
           <excludesFile>${project.basedir}/src/test/cattool-surefire-excludes.txt</excludesFile>
@@ -167,7 +181,7 @@
           <reuseForks>false</reuseForks>
           <parallel>none</parallel>
           <!-- Required for recent JDKs (fixes "UnsupportedOperationException: getSubject is supported only if a security manager is allowed") -->
-          <argLine>-Djava.security.manager=allow</argLine>
+          <argLine>@{argLine} -Djava.security.manager=allow -javaagent:"${org.mockito:mockito-core:jar}"</argLine>
         </configuration>
       </plugin>
       <!-- Allow guava because hadoop brings it as a transitive dependency. -->
@@ -194,6 +208,65 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>mutation</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-maven</artifactId>
+            <version>1.30.2</version>
+            <dependencies>
+              <dependency>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-junit5-plugin</artifactId>
+                <version>1.2.3</version>
+              </dependency>
+            </dependencies>
+            <configuration>
+              <targetClasses>
+                <param>org.apache.avro.tool.CatTool</param>
+              </targetClasses>
+              <targetTests>
+                <!--<param>org.apache.avro.tool.manual.TestCatToolMutationGuided</param>-->
+                <!--  <param>org.apache.avro.tool.randoop.CatToolRandoopTest0</param>-->
+                <!--  <param>org.apache.avro.tool.randoop.CatToolRandoopTest1</param>-->
+                <!--  <param>org.apache.avro.tool.randoop.CatToolRandoopTest2</param>-->
+                <!--<param>org.apache.avro.tool.llm.TestCatToolLlmZeroShotRepaired</param>-->
+                <!--<param>org.apache.avro.tool.llm.TestCatToolLlmZeroShotNoContextRepaired</param>-->
+                <!--<param>org.apache.avro.tool.llm.TestCatToolLlmZeroShotNoSourceCodeRepaired</param>-->
+                <!--<param>org.apache.avro.tool.llm.TestCatToolLlmFewShotRepaired</param>-->
+                <param>org.apache.avro.tool.llm.TestCatToolLlmGuidedTree</param>
+
+              </targetTests>
+              <excludedGroups>
+                <param>fails-on-original</param>
+              </excludedGroups>
+              <mutators>
+                <mutator>DEFAULTS</mutator>
+              </mutators>
+              <outputFormats>
+                <outputFormat>HTML</outputFormat>
+                <outputFormat>XML</outputFormat>
+              </outputFormats>
+              <timestampedReports>true</timestampedReports>
+            </configuration>
+            <executions>
+              <execution>
+                <id>mutation-coverage</id>
+                <phase>test</phase>
+                <goals>
+                  <goal>mutationCoverage</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 
   <dependencies>
     <dependency>
@@ -313,6 +386,11 @@
     <dependency>
       <groupId>net.sf.jopt-simple</groupId>
       <artifactId>jopt-simple</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.mockito</groupId>
+      <artifactId>mockito-core</artifactId>
+      <scope>test</scope>
     </dependency>
   </dependencies>
 

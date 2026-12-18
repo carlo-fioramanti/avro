@@ -29,11 +29,14 @@ import org.apache.avro.generic.GenericDatumReader;
 import org.apache.avro.generic.GenericDatumWriter;
 import org.apache.avro.generic.GenericRecord;
 import org.apache.avro.tool.CatTool;
+import org.apache.hadoop.conf.Configuration;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
@@ -47,6 +50,7 @@ import java.util.stream.IntStream;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assumptions.abort;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
+import static org.mockito.Mockito.mockStatic;
 
 public class TestCatToolRefined {
 
@@ -115,6 +119,7 @@ public class TestCatToolRefined {
   }
 
   @Test
+  @Tag("fails-on-original")
   void t07TestClosedOut() throws Exception {
     Path input = createBAvroInput("t07");
     var buffer = new ByteArrayOutputStream();
@@ -423,6 +428,48 @@ public class TestCatToolRefined {
     try (var reader = new DataFileReader<GenericRecord>(output.toFile(), new GenericDatumReader<>())) {
       assertEquals("deflate", reader.getMetaString(DataFileConstants.CODEC));
       assertEquals(expectedIds, readRecordIds(reader));
+    }
+  }
+
+  @Test
+  void t31PropagatesIOExceptionWhenOpeningSecondInput() throws Exception {
+    Path directory = createTestDirectory("t31");
+    Path firstFile = directory.resolve("a.avro");
+    Path secondFile = directory.resolve("b.avro");
+    writeRecords(firstFile, ELEMENT_SCHEMA, List.of(1));
+    writeRecords(secondFile, ELEMENT_SCHEMA, List.of(2));
+
+    var firstPath = new org.apache.hadoop.fs.Path(firstFile.toString());
+    var secondPath = new org.apache.hadoop.fs.Path(secondFile.toString());
+    var args = List.of(firstFile.toString(), secondFile.toString(), "-");
+    var expectedFailure = new IOException("Simulated I/O failure opening the second input");
+
+    // Util è package-private. Identifichiamo l'overload usato da CatTool.
+    var utilClass = Class.forName("org.apache.avro.tool.Util");
+    var openFromFs = utilClass.getDeclaredMethod("openFromFS", org.apache.hadoop.fs.Path.class);
+
+    // Il test chiude lo stream reale anche quando CatTool fallisce.
+    try (var firstStream = firstPath.getFileSystem(new Configuration()).open(firstPath);
+        var out = new PrintStream(OutputStream.nullOutputStream());
+        var util = mockStatic(utilClass, invocation -> {
+          if (openFromFs.equals(invocation.getMethod())) {
+            var path = invocation.getArgument(0, org.apache.hadoop.fs.Path.class);
+            if (secondPath.equals(path)) {
+              throw expectedFailure;
+            }
+            if (firstPath.equals(path)) {
+              return firstStream;
+            }
+          }
+          // La ricerca degli input e le altre operazioni di Util restano reali.
+          return invocation.callRealMethod();
+        })) {
+      var failure = assertThrows(IOException.class,
+          () -> new CatTool().run(InputStream.nullInputStream(), out, System.err, args));
+
+      // CatTool deve leggere il primo input e propagare il guasto del secondo.
+      assertTrue(firstStream.getPos() > 0, "CatTool deve leggere il primo input");
+      assertSame(expectedFailure, failure);
     }
   }
 
